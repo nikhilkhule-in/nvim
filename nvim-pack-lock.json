@@ -36,6 +36,10 @@
       "rev": "8d79f2410c76e62b92e51c28c82e28c1c5a3daeb",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "ipynb.nvim": {
+      "rev": "298ac5586179280042f3d83aef755d2c014a5ce1",
+      "src": "https://github.com/ajbucci/ipynb.nvim"
+    },
     "iron.nvim": {
       "rev": "0168b419bc7df70cd2d97c2ec8158b6b002450b2",
       "src": "https://github.com/Vigemus/iron.nvim"

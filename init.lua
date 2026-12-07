@@ -27,6 +27,7 @@ vim.pack.add({
     { src = "https://github.com/gmr458/vscode_modern_theme.nvim" },
     { src = "https://github.com/EdenEast/nightfox.nvim.git" },
     { src = "https://github.com/Vigemus/iron.nvim" },
+    { src = "https://github.com/ajbucci/ipynb.nvim" },
 })
 
 -- snacks.nvim
@@ -723,7 +724,14 @@ if lualine_ok then
             lualine_a = { "mode" },
             lualine_b = { "branch", "diff" },
             lualine_c = { "filename", "diagnostics" },
-            lualine_x = { "filetype" },
+            lualine_x = {
+                "filetype",
+                {
+                    require("ipynb.kernel").statusline,
+                    cond = require("ipynb.kernel").statusline_visible,
+                    color = require("ipynb.kernel").statusline_color,
+                },
+            },
             lualine_y = { "progress" },
             lualine_z = { "location" },
         },
@@ -748,7 +756,31 @@ if lualine_ok then
 end
 
 -- Render markdown
-require("render-markdown").setup()
+-- ipynb.nvim: markdown cells in notebooks get persistent rendering via
+-- render-markdown attaching to the `ipynb` filetype (with injected TS langs).
+local rm_ok, render_markdown = pcall(require, "render-markdown")
+if rm_ok then
+    render_markdown.setup({
+        file_types = { "markdown", "ipynb" },
+        overrides = {
+            filetype = {
+                ipynb = {
+                    anti_conceal = { enabled = false },
+                },
+            },
+        },
+    })
+end
+
+-- ipynb.nvim (Jupyter notebooks)
+-- Requires: treesitter (parser auto-compiles on first load),
+-- python with jupyter_client for kernel execution.
+-- LSP support works through existing basedpyright config.
+local ipynb_ok, ipynb = pcall(require, "ipynb")
+if ipynb_ok then
+    ipynb.setup({})
+end
+
 
 
 
