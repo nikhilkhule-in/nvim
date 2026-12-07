@@ -182,6 +182,7 @@ if mason_ok and registry_ok then
         ["terraform-ls"] = "terraform-ls",
         bashls           = "bash-language-server",
         rust_analyzer    = "rust-analyzer",
+        clangd           = "clangd",
     }
     local function servers_for_ft(ft)
         local servers = {}
@@ -351,7 +352,14 @@ vim.lsp.config("rust_analyzer", {
     },
 })
 
-vim.lsp.enable({ "basedpyright", "gopls", "golangci_lint_ls", "lua_ls", "tsgo", "terraform-ls", "bashls", "rust_analyzer" })
+-- C / C++
+vim.lsp.config("clangd", {
+    cmd          = { "clangd", "--background-index", "--clang-tidy", "--header-insertion=iwyu" },
+    filetypes    = { "c", "cpp", "objc", "objcpp", "cuda" },
+    root_markers = { "compile_commands.json", "compile_flags.txt", ".clangd", ".git" },
+})
+
+vim.lsp.enable({ "basedpyright", "gopls", "golangci_lint_ls", "lua_ls", "tsgo", "terraform-ls", "bashls", "rust_analyzer", "clangd" })
 
 -- Enable inlay hints and code lens when the server supports them
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -544,7 +552,7 @@ end
 local ts_ok, ts = pcall(require, "nvim-treesitter.configs")
 if ts_ok then
     ts.setup({
-        ensure_installed = { "lua", "python", "go", "bash", "json", "yaml", "markdown", "terraform", "hcl", "rust", "toml" },
+        ensure_installed = { "lua", "python", "go", "bash", "json", "yaml", "markdown", "terraform", "hcl", "rust", "toml", "c", "cpp" },
         highlight        = { enable = true },
         indent           = { enable = true },
     })
