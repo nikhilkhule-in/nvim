@@ -48,7 +48,30 @@ if snacks_ok then
                 { section = "keys", gap = 1, padding = 1 },
             },
         },
-        picker       = { enabled = true, hidden = true },
+        picker       = {
+            enabled = true,
+            hidden = true,
+            -- <C-v> / <C-s> are the built-in vsplit/split keys, but many
+            -- terminals swallow <C-v> as "paste" and send a bracketed-paste
+            -- instead (which fails with E21 on the non-modifiable picker
+            -- list). Keep the defaults and add terminal-safe alternates.
+            win = {
+                input = {
+                    keys = {
+                        ["<A-v>"] = { "edit_vsplit", mode = { "i", "n" } },
+                        ["<A-s>"] = { "edit_split", mode = { "i", "n" } },
+                    },
+                },
+                list = {
+                    keys = {
+                        ["v"] = "edit_vsplit",
+                        ["s"] = "edit_split",
+                        ["<A-v>"] = "edit_vsplit",
+                        ["<A-s>"] = "edit_split",
+                    },
+                },
+            },
+        },
         explorer     = { enabled = true },
         animate      = { enabled = true },
         statuscolumn = { enabled = true },
