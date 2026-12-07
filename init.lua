@@ -23,12 +23,13 @@ vim.pack.add({
     { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
     { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/mason-org/mason.nvim" },
-    { src = "https://github.com/projekt0n/github-nvim-theme" },
-    { src = "https://github.com/gmr458/vscode_modern_theme.nvim" },
     { src = "https://github.com/EdenEast/nightfox.nvim.git" },
     { src = "https://github.com/Vigemus/iron.nvim" },
     { src = "https://github.com/ajbucci/ipynb.nvim" },
 })
+
+-- Colorscheme 
+vim.cmd.colorscheme("carbonfox")
 
 -- snacks.nvim
 local snacks_ok, snacks = pcall(require, "snacks")
@@ -843,6 +844,4 @@ map("n", "<leader><S-Tab>", "<Cmd>bprevious<CR>", "Open previous buffer")
 map("n", "<Esc>",     "<cmd>nohlsearch<CR>", "Clear search highlight")
 map("n", "<leader>w", function() require("workspace").switch() end, "Switch project/worktree")
 
--- Colorscheme 
-vim.cmd.colorscheme("carbonfox")
 
