@@ -306,7 +306,7 @@ vim.lsp.config("*", { capabilities = cmp_capabilities })
 
 -- tsgo (native TypeScript 7 Go LSP)
 vim.lsp.config("tsgo", {
-    cmd = { "tsgo", "--lsp", "--stdio" },
+    cmd = { "npx", "tsgo", "--lsp", "--stdio" },
 
     filetypes = {
         "typescript",
